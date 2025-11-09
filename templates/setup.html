@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Website Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .setup-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="setup-card p-5">
+                    <div class="text-center mb-5">
+                        <h1 class="display-5 text-primary">
+                            <i class="fas fa-chart-line"></i> Website Analytics Pro
+                        </h1>
+                        <p class="lead">Track real visitor data on your website</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 1: Register Your Website</h4>
+                        <form method="POST" action="/setup">
+                            <div class="mb-3">
+                                <label class="form-label">Website Name</label>
+                                <input type="text" class="form-control" name="website_name" 
+                                       placeholder="My Awesome Website" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Website URL</label>
+                                <input type="url" class="form-control" name="website_url" 
+                                       placeholder="https://mywebsite.com" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-rocket me-2"></i>Start Tracking
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="step">
+                        <h4>How It Works</h4>
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-code fa-2x text-primary"></i>
+                                </div>
+                                <h6>Add Tracking Code</h6>
+                                <small>Copy & paste one line of code</small>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-users fa-2x text-success"></i>
+                                </div>
+                                <h6>Track Visitors</h6>
+                                <small>Real-time visitor tracking</small>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-chart-bar fa-2x text-info"></i>
+                                </div>
+                                <h6>View Analytics</h6>
+                                <small>Beautiful dashboard</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center text-muted">
+                        <small>No credit card required • Free to use</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

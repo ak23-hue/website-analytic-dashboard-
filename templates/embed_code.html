@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Code - Website Analytics Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card p-5">
+                    <div class="text-center mb-4">
+                        <h1 class="text-success">
+                            <i class="fas fa-check-circle"></i> Website Registered!
+                        </h1>
+                        <p class="lead">Your website <strong>{{ website.name }}</strong> is ready for tracking</p>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-info-circle me-2"></i>Next Steps</h5>
+                        Copy the tracking code below and paste it into your website's HTML
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>Tracking Code</h5>
+                        <div class="code-block" id="trackingCode">
+&lt;script&gt;
+(function(){
+    var wa=window.wa=window.wa||[];
+    wa.trackingCode='{{ website.tracking_code }}';
+    var s=document.createElement('script');
+    s.src='http://localhost:5000/static/tracking.js';
+    s.async=1;document.head.appendChild(s);
+})();
+&lt;/script&gt;
+                        </div>
+                        <button class="btn btn-outline-primary mt-2" onclick="copyCode()">
+                            <i class="fas fa-copy me-2"></i>Copy Code
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-tachometer-alt me-2"></i>View Dashboard</h6>
+                                    <p>Access your analytics dashboard:</p>
+                                    <a href="/dashboard/{{ website.tracking_code }}" class="btn btn-primary btn-sm">
+                                        Open Dashboard
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-share-alt me-2"></i>Share Access</h6>
+                                    <p>Share this dashboard with your team:</p>
+                                    <code>/dashboard/{{ website.tracking_code }}</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <a href="/dashboard/{{ website.tracking_code }}" class="btn btn-success btn-lg">
+                            <i class="fas fa-chart-bar me-2"></i>Go to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyCode() {
+            const codeElement = document.getElementById('trackingCode');
+            const code = codeElement.textContent || codeElement.innerText;
+            
+            // Use modern clipboard API if available, fallback to older method
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code).then(function() {
+                    alert('Tracking code copied to clipboard!');
+                }).catch(function() {
+                    fallbackCopyTextToClipboard(code);
+                });
+            } else {
+                fallbackCopyTextToClipboard(code);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                alert('Tracking code copied to clipboard!');
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                alert('Failed to copy tracking code. Please select and copy manually.');
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-Migrate==4.0.4
+requests==2.31.0
+python-dotenv==1.0.0
+ua-parser==0.16.1
+user-agents==2.2.0
